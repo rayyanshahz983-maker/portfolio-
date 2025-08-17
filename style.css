@@ -1,0 +1,137 @@
+/* ---- General Styles & IBM Blue Theme ---- */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+h1, h2, h3 {
+    color: #0062FF; /* IBM Blue */
+}
+
+a {
+    color: #0062FF;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #004ecc;
+    text-decoration: underline;
+}
+
+/* ---- Header & Logo Styles ---- */
+header {
+    background-color: white;
+    padding: 1rem;
+    position: sticky;
+    top: 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: background-color 0.3s ease-in-out;
+    opacity: 0;
+    animation: fadeIn 1s forwards 1.5s; /* Animates in after a delay */
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+nav .logo img {
+    height: 50px;
+    margin-right: 2rem;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+}
+
+/* ---- Hero Section & Animations ---- */
+#hero {
+    height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    overflow: hidden;
+}
+
+#hero h1, #hero p {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInSlideUp 1s forwards 0.5s;
+}
+
+#hero p {
+    animation-delay: 0.7s;
+}
+
+.hero-image img {
+    max-width: 100%;
+    height: auto;
+    opacity: 0;
+    animation: fadeIn 1s forwards 1s;
+}
+
+/* ---- Work Sections & Animations ---- */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.project-card {
+    background-color: white;
+    padding: 1.5rem;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+}
+
+.project-card img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+#work-dm, #work-smm, #services, #contact, #about {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+/* ---- Section Visibility Classes (for JS) ---- */
+#work-dm.visible,
+#work-smm.visible,
+#services.visible,
+#contact.visible,
+#about.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ---- Keyframe Animations ---- */
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+@keyframes fadeInSlideUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
